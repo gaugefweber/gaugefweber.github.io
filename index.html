@@ -2,18 +2,19 @@
 <html lang="en">
 <!--
   GAUGE WEBER | ENGINEERING PORTFOLIO
-  EDITING GUIDE (version 1.2)
+  EDITING GUIDE (iteration 3)
 
-  This is a single static HTML file. GitHub Pages publishes it as-is.
+  This is a static HTML site (index.html, pci.html and assets). GitHub Pages publishes it as-is.
   No compiler, build tool, paid hosting, or JavaScript is needed.
 
   QUICK START:
   1. Search this file for EDIT: to find sections you can customize.
   2. Search for TEMPLATE: to find reusable examples. Copy only the example HTML
      tags, excluding the comment markers and instructional prose.
-  3. Upload your image files and PDFs to GitHub before adding their links.
+  3. Keep the assets folder beside index.html. Upload approved images and PDFs before adding their links.
      Recommended folders relative to the repository root:
        index.html
+       pci.html
        assets/images/
        assets/documents/
   4. Use relative paths, exact file names and matching capitalization.
@@ -48,7 +49,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 /* NAVIGATION: Top bar sizing and links. */
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;min-height:94px;border-bottom:1px solid var(--line)}
 .wordmark{font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-nav{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:550}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:22px;font-size:14px;font-weight:550}
 nav a:hover,footer a:hover,.text-link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
 /* HERO: Headline and introductory profile. */
 .kicker{color:var(--accent);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
@@ -122,6 +123,16 @@ details[open] summary::after{content:"−"}
 .contact{display:flex;justify-content:space-between;gap:25px;align-items:center}
 .contact p{color:var(--muted);margin-top:8px}
 .text-link{display:inline-flex;gap:12px;align-items:center;border-bottom:1px solid var(--accent);color:var(--accent);font-weight:650;padding:7px 0}
+/* PHOTO GALLERIES: Keep images legible without cropping engineering details. */
+.cover-media{margin:16px 0 12px}
+.cover-media a,.gallery-media a{display:block}
+.project .cover-media img{height:clamp(240px,25vw,335px);object-fit:contain;background:#e9e9e3}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:19px 0 6px}
+.photo-grid .gallery-media{margin:0;min-width:0}
+.photo-grid .gallery-media img{aspect-ratio:4/3;object-fit:contain;background:#e9e9e3}
+.iteration-label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:650;margin:22px 0 5px}
+.pci-note{max-width:690px;color:var(--muted);margin-top:14px}
+@media(max-width:560px){.project .cover-media img{height:250px}.photo-grid{gap:12px}}
 /* OPTIONAL PROJECT MEDIA: Add the HTML figure example to any project.
    Images keep their native proportions, and captions sit directly below. */
 .project-media{margin:18px 0;max-width:100%}
@@ -141,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
   <!-- EDIT: HEADER. Change your name and navigation links. Each #link must match a section id. -->
   <header>
     <div class="wrap"><a class="wordmark" href="#" aria-label="Gauge Weber home">Gauge Weber</a>
-      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#archive">Archive</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#independent">Projects</a><a href="#archive">Archive</a><a href="pci.html">PCI</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     </div>
   </header>
   <main class="wrap">
@@ -196,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
             <summary>Project overview</summary>
             <div class="detail-body">
               <p><strong>Objective:</strong> Compare modeled performance of two regenerative cogeneration steam cycles for campus power and heating demand.</p>
-              <p><strong>My contribution:</strong> I worked on the plant schematic, MATLAB temperature–entropy diagram, Excel calculations and interpretation of the results.</p>
+              <p><strong>My contribution:</strong> I compiled the project material, created the plant schematic and MATLAB temperature–entropy diagram, and organized the Excel sheets and graphs. I used AI assistance with the code and spreadsheet work. The configuration was a team decision within the assigned constraints; the calculations and societal impacts section were completed by teammates.</p>
               <p><strong>Design constraints:</strong> 16 MPa boiler pressure, 30°C condenser temperature, 85% pump and turbine isentropic efficiency, 50 kg/s boiler flow, and 10 kg/s process-heating flow at 689.5 kPa.</p>
               <p><strong>Method:</strong> Use steady-state mass and energy balances, water/steam properties and component efficiency assumptions to calculate cycle performance at both temperatures. No reheat was used.</p>
               <!-- EDIT: Add the approved cycle schematic or T–s diagram with the PROJECT IMAGE template. -->
@@ -241,11 +252,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <p class="kicker">Undergraduate research · 2023–September 2026</p>
           <h3 class="project-title">Autonomous ferry & wave generator</h3>
           <p class="project-desc">I helped develop and maintain an autonomous micro-ferry and worked on hull testing, route planning and data collection.</p>
+          <figure class="project-media cover-media">
+              <a href="assets/images/wave-generator-3d-printing.webp" aria-label="View full-size photo: 3D printing for the wave generator project."><img src="assets/images/wave-generator-3d-printing.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="3D printing for the wave generator project."></a>
+              <figcaption>3D printing for the wave generator project.</figcaption>
+            </figure>
           <div class="tags"><span>Experimental methods</span><span>PIVlab</span><span>Fluid mechanics</span></div>
           <details>
             <summary>Project overview</summary>
             <div class="detail-body">
               <p>Our team built a functional wave generator and used PIVlab to analyze flow and inform design revisions. I also contributed to research on public and private ferry landings in Puget Sound.</p>
+              <!-- EDIT: Add your individual research role and approved photographs, diagrams or publication links here. -->
             </div>
           </details>
         </article>
@@ -259,90 +275,332 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
             <summary>Project overview</summary>
             <div class="detail-body">
               <p>I packaged the gear train around the shaft constraints and documented the assembly using section views, a bill of materials and dimensional tolerancing. The 15:1 value is a design target; physical testing has not been documented.</p>
+              <!-- EDIT: Add your own CAD screenshots, section views and approved drawing PDF here. -->
             </div>
           </details>
         </article>
       </div>
-      <h3 class="subhead">Hands-on projects</h3>
+    </section>
+
+    <!-- EDIT: INDEPENDENT PROJECTS. Copy a complete article to add projects. -->
+    <section id="independent" class="section">
+      <div class="section-head">
+        <h2>Independent projects</h2>
+        <p class="section-note">Fabrication, electronics &amp; practical mechanical work</p>
+      </div>
       <div class="grid">
-        <!-- EDIT: AUTOMOTIVE RESTORATION. Change text, add photos, or add links inside this article. -->
-        <article class="project">
-          <p class="kicker">Independent · Ongoing</p>
-          <h3 class="project-title">1970 Chevrolet Camaro restoration</h3>
-          <p class="project-desc">I work on the restoration of a 1970 Camaro, combining practical fabrication, mechanical assembly and troubleshooting.</p>
-          <div class="tags"><span>Mechanical assembly</span><span>Fabrication</span><span>Troubleshooting</span></div>
+        <!-- EDIT: PARTSCASTER. Change the summary, captions, and tags. Use the optional paragraph and document-link examples in the details. -->
+        <article class="project" id="partscaster">
+          <p class="kicker">Independent · Completed</p>
+          <h3 class="project-title">Custom Partscaster</h3>
+          <figure class="project-media cover-media">
+              <a href="assets/images/partscaster-assembled.webp" aria-label="View full-size photo: Assembled sunburst Partscaster."><img src="assets/images/partscaster-assembled.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Assembled sunburst Partscaster."></a>
+              <figcaption>Assembled sunburst Partscaster.</figcaption>
+            </figure>
+          <p class="project-desc">A custom guitar assembled using a Mexican Fender neck and a Chinese Squier body. The build included cavity modification, shielding, pickguard fitting and electronics wiring.</p>
+          <div class="tags"><span>Mechanical fit</span><span>Electronics</span><span>Fabrication</span></div>
           <details>
-            <summary>Project overview</summary>
+            <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <p>My automotive work across several vehicles includes engine systems, suspension and audio. This case study focuses on the Camaro; specific repairs and their verification will be documented as evidence is assembled.</p>
+              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
+                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
+                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
+                   Add only statements and results you can substantiate. -->
+              
+              <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image to assets/images first. -->
+              <div class="photo-grid">
+            <figure class="project-media gallery-media">
+              <a href="assets/images/partscaster-donor.webp" aria-label="View full-size photo: Donor guitar and neck."><img src="assets/images/partscaster-donor.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Donor guitar and neck."></a>
+              <figcaption>Donor guitar and neck.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/partscaster-body.webp" aria-label="View full-size photo: Body before electronics installation."><img src="assets/images/partscaster-body.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Body before electronics installation."></a>
+              <figcaption>Body before electronics installation.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/partscaster-pickguard-template.webp" aria-label="View full-size photo: Pickguard template."><img src="assets/images/partscaster-pickguard-template.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Pickguard template."></a>
+              <figcaption>Pickguard template.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/partscaster-wiring.webp" aria-label="View full-size photo: Pickguard electronics and wiring."><img src="assets/images/partscaster-wiring.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Pickguard electronics and wiring."></a>
+              <figcaption>Pickguard electronics and wiring.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/partscaster-shielding.webp" aria-label="View full-size photo: Shielded body cavities."><img src="assets/images/partscaster-shielding.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Shielded body cavities."></a>
+              <figcaption>Shielded body cavities.</figcaption>
+            </figure>
+          </div>
+              <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
+              <div class="project-links"><a href="assets/documents/'+id+'-report.pdf">Technical report (PDF)</a></div>
+              -->
             </div>
           </details>
         </article>
-        <!-- EDIT: CUSTOM DIGITAL AUDIO PLAYER. Change text, add photos, or add links inside this article. -->
-        <article class="project">
+        <!-- EDIT: TOOLBOX. Change the summary, captions, and tags. Use the optional paragraph and document-link examples in the details. -->
+        <article class="project" id="toolbox">
+          <p class="kicker">Independent · Two iterations</p>
+          <h3 class="project-title">Powered toolbox</h3>
+          <figure class="project-media cover-media">
+              <a href="assets/images/toolbox-v2-speakers.webp" aria-label="View full-size photo: Second iteration: green toolbox with speakers."><img src="assets/images/toolbox-v2-speakers.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Second iteration: green toolbox with speakers."></a>
+              <figcaption>Second iteration: green toolbox with speakers.</figcaption>
+            </figure>
+          <p class="project-desc">A portable audio system built in two iterations, with a black enclosure followed by a green U.S. General toolbox. The second build integrates stationary or Milwaukee M18 battery power.</p>
+          <div class="tags"><span>Enclosure fabrication</span><span>Electrical integration</span><span>Design iteration</span></div>
+          <details>
+            <summary>Project photographs &amp; details</summary>
+            <div class="detail-body">
+              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
+                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
+                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
+                   Add only statements and results you can substantiate. -->
+              <h4 class="iteration-label">Iteration 1 · Black enclosure</h4><div class="photo-grid">
+            <figure class="project-media gallery-media">
+              <a href="assets/images/toolbox-v1-damping.webp" aria-label="View full-size photo: Enclosure lining."><img src="assets/images/toolbox-v1-damping.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Enclosure lining."></a>
+              <figcaption>Enclosure lining.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/toolbox-v1-speaker-openings.webp" aria-label="View full-size photo: Speaker openings."><img src="assets/images/toolbox-v1-speaker-openings.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Speaker openings."></a>
+              <figcaption>Speaker openings.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/toolbox-v1-speakers.webp" aria-label="View full-size photo: Speakers mounted in the first enclosure."><img src="assets/images/toolbox-v1-speakers.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Speakers mounted in the first enclosure."></a>
+              <figcaption>Speakers mounted in the first enclosure.</figcaption>
+            </figure>
+          </div><h4 class="iteration-label">Iteration 2 · Green toolbox</h4><div class="photo-grid">
+            <figure class="project-media gallery-media">
+              <a href="assets/images/toolbox-v2-layout.webp" aria-label="View full-size photo: Layout measurements."><img src="assets/images/toolbox-v2-layout.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Layout measurements."></a>
+              <figcaption>Layout measurements.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/toolbox-v2-fabrication.webp" aria-label="View full-size photo: Enclosure pieces during fabrication."><img src="assets/images/toolbox-v2-fabrication.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Enclosure pieces during fabrication."></a>
+              <figcaption>Enclosure pieces during fabrication.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/toolbox-v2-wiring.webp" aria-label="View full-size photo: Internal electrical connections."><img src="assets/images/toolbox-v2-wiring.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Internal electrical connections."></a>
+              <figcaption>Internal electrical connections.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/toolbox-v2-panel.webp" aria-label="View full-size photo: Power and control panel."><img src="assets/images/toolbox-v2-panel.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Power and control panel."></a>
+              <figcaption>Power and control panel.</figcaption>
+            </figure>
+          </div><!-- EDIT: Describe what changed between iterations and why. Add voltage/current measurements only when available. -->
+              <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image to assets/images first. -->
+              <!-- Add more project photographs here. -->
+              <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
+              <div class="project-links"><a href="assets/documents/'+id+'-report.pdf">Technical report (PDF)</a></div>
+              -->
+            </div>
+          </details>
+        </article>
+        <!-- EDIT: IPOD. Change the summary, captions, and tags. Use the optional paragraph and document-link examples in the details. -->
+        <article class="project" id="ipod">
           <p class="kicker">Independent · Completed</p>
           <h3 class="project-title">Custom iPod 5.5-generation build</h3>
-          <p class="project-desc">I modified a fifth-generation iPod and configured its operating system and audio playback software.</p>
-          <div class="tags"><span>Hardware integration</span><span>System configuration</span></div>
+          <figure class="project-media cover-media">
+              <a href="assets/images/ipod-assembly.webp" aria-label="View full-size photo: iPod during assembly."><img src="assets/images/ipod-assembly.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="iPod during assembly."></a>
+              <figcaption>iPod during assembly.</figcaption>
+            </figure>
+          <p class="project-desc">A custom fifth-generation digital audio player modification.</p>
+          <div class="tags"><span>Hardware integration</span><span>Electronics</span></div>
           <details>
-            <summary>Project overview</summary>
+            <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <p>The project combined mechanical packaging of electronic components with hardware and software integration.</p>
-            </div>
-          </details>
-        </article>
-        <!-- EDIT: GUITAR ELECTRONICS. Change text, add photos, or add links inside this article. -->
-        <article class="project">
-          <p class="kicker">Independent · Completed &amp; ongoing</p>
-          <h3 class="project-title">Custom guitar electronics</h3>
-          <p class="project-desc">I designed and wired the electronics for a completed Fender-style partscaster. I am also adapting a Gibson Les Paul Studio for Fishman Fluence Modern active pickups.</p>
-          <div class="tags"><span>Electronics integration</span><span>Reverse engineering</span><span>Prototyping</span></div>
-          <details>
-            <summary>Project overview</summary>
-            <div class="detail-body">
-              <p>The partscaster is a completed build. The Gibson retrofit is ongoing, with the focus on wiring layout, control integration and component fit.</p>
-            </div>
-          </details>
-        </article>
-        <!-- TEMPLATE: NEW PROJECT
-             Copy the example below, excluding the enclosing comment markers.
-             Paste it above the closing grid div immediately after this template.
-             Remove any optional elements for which you have not uploaded a file.
-
-        <article class="project">
-          <p class="kicker">Independent project · 2027</p>
-          <h3 class="project-title">Project name</h3>
-
-          <figure class="project-media">
-            <img src="assets/images/my-project.webp"
-                 alt="Describe what your photograph or CAD render shows"
-                 loading="lazy">
-            <figcaption>Original prototype, test setup or drawing.</figcaption>
-          </figure>
-
-          <p class="project-desc">Brief summary of the problem and outcome.</p>
-          <div class="tags">
-            <span>Skill or tool 1</span>
-            <span>Skill or tool 2</span>
+              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
+                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
+                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
+                   Add only statements and results you can substantiate. -->
+              
+              <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image to assets/images first. -->
+              <div class="photo-grid">
+            <figure class="project-media gallery-media">
+              <a href="assets/images/ipod-components.webp" aria-label="View full-size photo: Components laid out before assembly."><img src="assets/images/ipod-components.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Components laid out before assembly."></a>
+              <figcaption>Components laid out before assembly.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/ipod-parts.webp" aria-label="View full-size photo: Opened enclosure and replacement parts."><img src="assets/images/ipod-parts.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Opened enclosure and replacement parts."></a>
+              <figcaption>Opened enclosure and replacement parts.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/ipod-opening.webp" aria-label="View full-size photo: Disassembled player."><img src="assets/images/ipod-opening.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Disassembled player."></a>
+              <figcaption>Disassembled player.</figcaption>
+            </figure>
           </div>
-
+              <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
+              <div class="project-links"><a href="assets/documents/'+id+'-report.pdf">Technical report (PDF)</a></div>
+              -->
+            </div>
+          </details>
+        </article>
+        <!-- EDIT: GIBSON. Change the summary, captions, and tags. Use the optional paragraph and document-link examples in the details. -->
+        <article class="project" id="gibson">
+          <p class="kicker">Independent · In progress</p>
+          <h3 class="project-title">Gibson Les Paul Studio · Fluence conversion</h3>
+          <figure class="project-media cover-media">
+              <a href="assets/images/gibson-fluence-connector.webp" aria-label="View full-size photo: Fishman Fluence pickup connections."><img src="assets/images/gibson-fluence-connector.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Fishman Fluence pickup connections."></a>
+              <figcaption>Fishman Fluence pickup connections.</figcaption>
+            </figure>
+          <p class="project-desc">An ongoing retrofit of Fishman Fluence Modern active pickups, with changes to control wiring and component fit.</p>
+          <div class="tags"><span>Electronics integration</span><span>Wiring layout</span></div>
           <details>
-            <summary>Project overview</summary>
+            <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <p><strong>Objective:</strong> What problem were you solving?</p>
-              <p><strong>My role:</strong> What work did you personally perform?</p>
-              <p><strong>Constraints:</strong> Budget, dimensions, performance targets.</p>
-              <p><strong>Approach:</strong> CAD, calculations, design and fabrication.</p>
-              <p><strong>Testing:</strong> Data collection and validation method.</p>
-              <p><strong>Results:</strong> Measured or calculated outcome, with units.</p>
-              <p><strong>Next iteration:</strong> What would you improve?</p>
-              <div class="project-links">
-                <a href="assets/documents/my-project-report.pdf">Technical report (PDF)</a>
+              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
+                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
+                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
+                   Add only statements and results you can substantiate. -->
+              
+              <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image to assets/images first. -->
+              <div class="photo-grid">
+            <figure class="project-media gallery-media">
+              <a href="assets/images/gibson-control-cavity.webp" aria-label="View full-size photo: Original control cavity."><img src="assets/images/gibson-control-cavity.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Original control cavity."></a>
+              <figcaption>Original control cavity.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/gibson-jack.webp" aria-label="View full-size photo: Output jack wiring."><img src="assets/images/gibson-jack.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Output jack wiring."></a>
+              <figcaption>Output jack wiring.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/gibson-wiring.webp" aria-label="View full-size photo: Control cavity during the retrofit."><img src="assets/images/gibson-wiring.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Control cavity during the retrofit."></a>
+              <figcaption>Control cavity during the retrofit.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/gibson-controls.webp" aria-label="View full-size photo: Control hardware."><img src="assets/images/gibson-controls.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Control hardware."></a>
+              <figcaption>Control hardware.</figcaption>
+            </figure>
+          </div>
+              <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
+              <div class="project-links"><a href="assets/documents/'+id+'-report.pdf">Technical report (PDF)</a></div>
+              -->
+            </div>
+          </details>
+        </article>
+        <!-- EDIT: CUSTOM-PC. Change the summary, captions, and tags. Use the optional paragraph and document-link examples in the details. -->
+        <article class="project" id="custom-pc">
+          <p class="kicker">Independent · Completed</p>
+          <h3 class="project-title">Custom desktop PC</h3>
+          <figure class="project-media cover-media">
+              <a href="assets/images/pc-parts.webp" aria-label="View full-size photo: Desktop PC components before assembly."><img src="assets/images/pc-parts.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Desktop PC components before assembly."></a>
+              <figcaption>Desktop PC components before assembly.</figcaption>
+            </figure>
+          <p class="project-desc">Personal desktop PC assembly and configuration.</p>
+          <div class="tags"><span>Hardware assembly</span><span>System integration</span></div>
+          <details>
+            <summary>Project photographs &amp; details</summary>
+            <div class="detail-body">
+              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
+                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
+                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
+                   Add only statements and results you can substantiate. -->
+              
+              <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image to assets/images first. -->
+              <div class="photo-grid">
+            <figure class="project-media gallery-media">
+              <a href="assets/images/pc-motherboard.webp" aria-label="View full-size photo: Motherboard and processor."><img src="assets/images/pc-motherboard.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Motherboard and processor."></a>
+              <figcaption>Motherboard and processor.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/pc-cooler.webp" aria-label="View full-size photo: CPU cooler installed on the motherboard."><img src="assets/images/pc-cooler.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="CPU cooler installed on the motherboard."></a>
+              <figcaption>CPU cooler installed on the motherboard.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/pc-layout.webp" aria-label="View full-size photo: Motherboard and component layout."><img src="assets/images/pc-layout.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Motherboard and component layout."></a>
+              <figcaption>Motherboard and component layout.</figcaption>
+            </figure>
+          </div>
+              <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
+              <div class="project-links"><a href="assets/documents/'+id+'-report.pdf">Technical report (PDF)</a></div>
+              -->
+            </div>
+          </details>
+        </article>
+        <!-- EDIT: LINUX-MACBOOK. Change the summary, captions, and tags. Use the optional paragraph and document-link examples in the details. -->
+        <article class="project" id="linux-macbook">
+          <p class="kicker">Independent · Completed</p>
+          <h3 class="project-title">Intel MacBook · Linux conversion</h3>
+          <figure class="project-media cover-media">
+              <a href="assets/images/macbook-internals.webp" aria-label="View full-size photo: MacBook with the bottom cover removed."><img src="assets/images/macbook-internals.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="MacBook with the bottom cover removed."></a>
+              <figcaption>MacBook with the bottom cover removed.</figcaption>
+            </figure>
+          <p class="project-desc">I recovered a previously nonfunctional Intel MacBook, upgraded its RAM and installed Linux. The laptop was subsequently damaged.</p>
+          <div class="tags"><span>Hardware recovery</span><span>Linux</span></div>
+          <details>
+            <summary>Project photographs &amp; details</summary>
+            <div class="detail-body">
+              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
+                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
+                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
+                   Add only statements and results you can substantiate. -->
+              
+              <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image to assets/images first. -->
+              <!-- Add more project photographs here. -->
+              <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
+              <div class="project-links"><a href="assets/documents/'+id+'-report.pdf">Technical report (PDF)</a></div>
+              -->
+            </div>
+          </details>
+        </article>
+        <!-- EDIT: AUTOMOTIVE. Change the summary, captions, and tags. Use the optional paragraph and document-link examples in the details. -->
+        <article class="project" id="automotive">
+          <p class="kicker">Independent · Intermittent</p>
+          <h3 class="project-title">Automotive &amp; mechanical work</h3>
+          <figure class="project-media cover-media">
+              <a href="assets/images/automotive-engine-stand.webp" aria-label="View full-size photo: Engine block mounted on a stand."><img src="assets/images/automotive-engine-stand.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Engine block mounted on a stand."></a>
+              <figcaption>Engine block mounted on a stand.</figcaption>
+            </figure>
+          <p class="project-desc">Hands-on work across a 1970 Chevrolet Camaro, 1998 Chevrolet C3500, 2001 Dodge Ram 1500 and Lexus LS400. Projects span engine work, suspension and car audio.</p>
+          <div class="tags"><span>Mechanical troubleshooting</span><span>Electrical work</span></div>
+          <details>
+            <summary>Project photographs &amp; details</summary>
+            <div class="detail-body">
+              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
+                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
+                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
+                   Add only statements and results you can substantiate. -->
+              <p>These photographs are a general record of ongoing automotive work, rather than a single documented case study.</p><!-- EDIT: Add one vehicle-specific case study when you have a documented repair and outcome. -->
+              <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image to assets/images first. -->
+              <div class="photo-grid">
+            <figure class="project-media gallery-media">
+              <a href="assets/images/automotive-engine-bay.webp" aria-label="View full-size photo: Engine bay during mechanical work."><img src="assets/images/automotive-engine-bay.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Engine bay during mechanical work."></a>
+              <figcaption>Engine bay during mechanical work.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/automotive-component.webp" aria-label="View full-size photo: Removed engine component."><img src="assets/images/automotive-component.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Removed engine component."></a>
+              <figcaption>Removed engine component.</figcaption>
+            </figure>
+            <figure class="project-media gallery-media">
+              <a href="assets/images/automotive-stereo-harness.webp" aria-label="View full-size photo: Stereo wiring harness."><img src="assets/images/automotive-stereo-harness.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Stereo wiring harness."></a>
+              <figcaption>Stereo wiring harness.</figcaption>
+            </figure>
+          </div>
+              <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
+              <div class="project-links"><a href="assets/documents/'+id+'-report.pdf">Technical report (PDF)</a></div>
+              -->
+            </div>
+          </details>
+        </article>
+        <!-- TEMPLATE: NEW PROJECT. Copy the following HTML and replace the text and image path.
+        <article class="project" id="new-project">
+          <p class="kicker">Independent · In progress</p>
+          <h3 class="project-title">Project title</h3>
+          <figure class="project-media cover-media">
+            <a href="assets/images/example.webp"><img src="assets/images/example.webp" alt="Describe the photo" loading="lazy"></a>
+            <figcaption>Photo caption.</figcaption>
+          </figure>
+          <p class="project-desc">Your description.</p>
+          <div class="tags"><span>Relevant skill</span></div>
+          <details>
+            <summary>Project photographs &amp; details</summary>
+            <div class="detail-body">
+              <p>Your commentary.</p>
+              <div class="photo-grid">
+                <figure class="project-media gallery-media">
+                  <a href="assets/images/second-photo.webp"><img src="assets/images/second-photo.webp" alt="Describe the photo" loading="lazy"></a>
+                  <figcaption>Photo caption.</figcaption>
+                </figure>
               </div>
             </div>
           </details>
         </article>
-
         END TEMPLATE -->
       </div>
     </section>
@@ -350,7 +608,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
     <section id="archive" class="section">
       <div class="section-head">
         <h2>Project archive</h2>
-        <p class="section-note">Additional coursework and practical work</p>
+        <p class="section-note">Additional coursework and technical experience</p>
       </div>
       <div class="archive-list">
         <article class="archive-item">
@@ -358,25 +616,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <p class="status">TME 320 · Completed team laboratory</p>
           <p>Rockwell hardness measurements and analysis of hardness variation with distance from the quenched end.</p>
         </article>
+        <!-- EDIT: Expand these entries once you have supporting material. -->
         <article class="archive-item">
-          <h3>Powered U.S. General toolbox</h3>
-          <p class="status">Built · Refinement ongoing</p>
-          <p>Integration of stationary and Milwaukee M18 battery power into a mobile tool storage system.</p>
+          <h3>Differential equations project</h3>
+          <p class="status">Past coursework</p>
         </article>
         <article class="archive-item">
-          <h3>Modular speaker enclosure</h3>
-          <p class="status">Prior independent build</p>
-          <p>Portable and stationary configurations incorporating a calculated voltage step-down and modular packaging.</p>
+          <h3>Steering cancellation switch</h3>
+          <p class="status">Independent fabrication</p>
+          <p>Replacement switch developed for a proprietary steering assembly.</p>
         </article>
         <article class="archive-item">
-          <h3>Automotive systems</h3>
-          <p class="status">Intermittent independent work</p>
-          <p>Mechanical and electrical work across a 1998 Chevrolet C3500, a 2001 Dodge Ram 1500 and a Lexus LS400. Experience spans engine work, suspension and car audio.</p>
-        </article>
-        <article class="archive-item">
-          <h3>Desktop PC and home networking</h3>
-          <p class="status">Completed builds and configurations</p>
-          <p>Custom PC assembly, introductory home networking, Pi-hole DNS filtering and Minecraft server setup.</p>
+          <h3>Introductory home networking</h3>
+          <p class="status">Personal projects</p>
+          <p>Pi-hole DNS filtering and Minecraft server setup.</p>
         </article>
       </div>
     </section>
@@ -429,6 +682,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
         <div>
           <h3>Pacific Civil & Infrastructure</h3>
           <p>Project engineering internship supporting civil infrastructure through estimating, submittals, RFIs and field coordination.</p>
+          <p><a class="text-link" href="pci.html">Professional experience &amp; project record ↗</a></p>
         </div>
       </article>
       <article class="experience">
