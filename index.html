@@ -2,21 +2,24 @@
 <html lang="en">
 <!--
   GAUGE WEBER | ENGINEERING PORTFOLIO
-  EDITING GUIDE (iteration 3.1, root-level photos)
+  EDITING GUIDE (iteration 4.4, root-level photos and reports)
 
   This is a static HTML site (index.html, pci.html and assets). GitHub Pages publishes it as-is.
   No compiler, build tool, paid hosting, or JavaScript is needed.
 
   QUICK START:
-  1. Search this file for EDIT: to find sections you can customize.
-  2. Search for TEMPLATE: to find reusable examples. Copy only the example HTML
+  1. Search for PERSONAL COMMENTARY to find the writing prompts.
+     Write visible text inside <p> and </p> outside the comment markers.
+     Search for EDIT: to find other sections you can customize.
+  2. Search for TEMPLATE: NEW PROJECT to add a build. Give it a unique id.
+     Search for TEMPLATE: to find reusable examples. Copy only the example HTML
      tags, excluding the comment markers and instructional prose.
   3. Place the WebP images beside index.html. Upload approved images and PDFs before adding their links.
      Recommended folders relative to the repository root:
        index.html
        pci.html
        example.webp
-       assets/documents/
+       steering-cam.pdf
   4. Use relative paths, exact file names and matching capitalization.
      Example: gearbox-assembly.webp
   5. Preview locally by opening index.html in a browser, then commit
@@ -194,6 +197,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
         <div class="feature-main">
           <p class="kicker">TME 331 · December 2026 · Team analysis</p>
           <h3 class="project-title">Regenerative cogeneration cycle</h3>
+          <!-- EDIT: This diagram comes from page 2 of the team report. Keep the diagram beside index.html. -->
+          <figure class="project-media" style="margin:0"><a href="cycle.png"><img src="cycle.png" alt="Plant schematic showing the two turbines, process heater, open feedwater heater and condenser"></a></figure>
           <div class="tags"><span>Energy systems</span><span>MATLAB</span><span>Thermodynamics</span></div>
         </div>
         <div class="feature-info">
@@ -203,14 +208,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
             <strong>48.13 → 51.77 MW</strong>
             <p>Calculated net power at 500°C versus 550°C — a 7.56% increase.</p>
           </div>
+          <!-- EDIT: Keep the report link outside details so it stays visible. -->
+          <div class="project-links"><a href="thermodynamics.pdf">Read the team report (PDF, 19 pages)</a><a href="ts-diagram.png">View T–s diagram</a></div>
           <details>
             <summary>Project overview</summary>
             <div class="detail-body">
               <p><strong>Objective:</strong> Compare modeled performance of two regenerative cogeneration steam cycles for campus power and heating demand.</p>
+              <!-- EDIT: PERSONAL COMMENTARY. Edit the paragraph below to describe your contribution to the team report. -->
               <p><strong>My contribution:</strong> I compiled the project material, created the plant schematic and MATLAB temperature–entropy diagram, and organized the Excel sheets and graphs. I used AI assistance with the code and spreadsheet work. The configuration was a team decision within the assigned constraints; the calculations and societal impacts section were completed by teammates.</p>
               <p><strong>Design constraints:</strong> 16 MPa boiler pressure, 30°C condenser temperature, 85% pump and turbine isentropic efficiency, 50 kg/s boiler flow, and 10 kg/s process-heating flow at 689.5 kPa.</p>
               <p><strong>Method:</strong> Use steady-state mass and energy balances, water/steam properties and component efficiency assumptions to calculate cycle performance at both temperatures. No reheat was used.</p>
-              <!-- EDIT: Add the approved cycle schematic or T–s diagram with the PROJECT IMAGE template. -->
+              <figure class="project-media"><a href="ts-diagram.png"><img src="ts-diagram.png" loading="lazy" alt="Temperature–entropy diagram comparing the two modeled inlet temperatures"></a><figcaption>Temperature–entropy diagram for the two operating conditions.</figcaption></figure>
               <table class="result-table">
                 <caption>Team-calculated results; not measured plant performance.</caption>
                 <thead><tr><th scope="col">Metric</th><th scope="col">500°C</th><th scope="col">550°C</th></tr></thead>
@@ -240,8 +248,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
       <!-- TEMPLATE: DOCUMENT LINK
            Add these links inside a project detail-body after uploading a public PDF.
       <div class="project-links">
-        <a href="assets/documents/report.pdf">Technical report (PDF)</a>
-        <a href="assets/documents/drawing.pdf">Engineering drawing (PDF)</a>
+        <a href="report.pdf">Technical report (PDF)</a>
+        <a href="drawing.pdf">Engineering drawing (PDF)</a>
       </div>
       END TEMPLATE -->
 
@@ -256,10 +264,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
               <a href="wave-generator-3d-printing.webp" aria-label="View full-size photo: 3D printing for the wave generator project."><img src="wave-generator-3d-printing.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="3D printing for the wave generator project."></a>
               <figcaption>3D printing for the wave generator project.</figcaption>
             </figure>
+          <!-- EDIT: Official publication record and archived copy. -->
+          <p class="project-desc"><strong>Co-author · R-SEAT Center, 2025</strong><br>Autonomous Electric Ferries (Autoferry) – Efficient Connectors</p>
+          <div class="project-links" style="margin-bottom:18px"><a href="https://rosap.ntl.bts.gov/view/dot/94155/dot_94155_DS1.pdf">Read the research report (PDF)</a><a href="https://rosap.ntl.bts.gov/view/dot/94155">U.S. DOT publication record</a></div>
           <div class="tags"><span>Experimental methods</span><span>PIVlab</span><span>Fluid mechanics</span></div>
           <details>
             <summary>Project overview</summary>
             <div class="detail-body">
+              <!-- EDIT: PERSONAL COMMENTARY. Add a paragraph about your own work on the test setup and observations. -->
               <p>Our team built a functional wave generator and used PIVlab to analyze flow and inform design revisions. I also contributed to research on public and private ferry landings in Puget Sound.</p>
               <!-- EDIT: Add your individual research role and approved photographs, diagrams or publication links here. -->
             </div>
@@ -274,6 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project overview</summary>
             <div class="detail-body">
+              <!-- EDIT: PERSONAL COMMENTARY. Add a paragraph about a fit or layout decision and how you checked it. -->
               <p>I packaged the gear train around the shaft constraints and documented the assembly using section views, a bill of materials and dimensional tolerancing. The 15:1 value is a design target; physical testing has not been documented.</p>
               <!-- EDIT: Add your own CAD screenshots, section views and approved drawing PDF here. -->
             </div>
@@ -288,6 +301,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
         <h2>Independent projects</h2>
         <p class="section-note">Fabrication, electronics &amp; practical mechanical work</p>
       </div>
+      <!-- EDIT: STEERING CANCELLATION SWITCH. This lead project spans the full section. -->
+      <article class="feature" id="steering-switch">
+        <div class="feature-main">
+          <p class="kicker">Mechanical fabrication</p>
+          <h3 class="project-title">Steering cancellation cam</h3>
+          <div class="tags"><span>Component replacement</span><span>Mechanical fit</span></div>
+        </div>
+        <div class="feature-info">
+          <figure class="project-media" style="margin:0 auto 18px;width:min(100%,350px)">
+            <a href="steering-cam.png"><img src="steering-cam.png" loading="lazy" width="1596" height="1416" style="border:0" alt="Isometric view of the flanged cylindrical cam with two slots and a round projection"></a>
+            <figcaption>Mark 2 · Isometric view from sheet 2 · SOLIDWORKS Educational Product. For Instructional Use Only.</figcaption>
+          </figure>
+          <h3>Replacing a single component</h3>
+          <p class="project-desc">I built a replacement cam for the cancellation switch in a proprietary steering assembly so the school district could keep the existing shaft. A replacement shaft would have cost about $1,200.</p>
+          <!-- EDIT: PERSONAL COMMENTARY. Add your own paragraphs below describing what failed, how you measured the original part, what you made and how you checked its operation. Distinguish the shaft price from net savings. -->
+          <!-- EDIT: DRAWINGS. Keep steering-cam.pdf beside index.html. If you update the title blocks, revise the note below. -->
+          <div class="project-links">
+            <a href="steering-cam.pdf" aria-describedby="cam-units">View Mark 2 engineering drawing (PDF, 2 sheets)</a>
+          </div>
+          <p id="cam-units" class="section-note" style="margin-top:8px">For reference only. The title blocks specify inches, while the file title lists the height in millimeters.</p>
+        </div>
+      </article>
       <div class="grid">
         <!-- EDIT: PARTSCASTER. Change the summary, captions, and tags. Use the optional paragraph and document-link examples in the details. -->
         <article class="project" id="partscaster">
@@ -331,7 +366,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
             </figure>
           </div>
               <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
-              <div class="project-links"><a href="assets/documents/my-project-report.pdf">Technical report (PDF)</a></div>
+              <div class="project-links"><a href="my-project-report.pdf">Technical report (PDF)</a></div>
               -->
             </div>
           </details>
@@ -387,7 +422,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
               <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image beside index.html first. -->
               <!-- Add more project photographs here. -->
               <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
-              <div class="project-links"><a href="assets/documents/my-project-report.pdf">Technical report (PDF)</a></div>
+              <div class="project-links"><a href="my-project-report.pdf">Technical report (PDF)</a></div>
               -->
             </div>
           </details>
@@ -426,7 +461,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
             </figure>
           </div>
               <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
-              <div class="project-links"><a href="assets/documents/my-project-report.pdf">Technical report (PDF)</a></div>
+              <div class="project-links"><a href="my-project-report.pdf">Technical report (PDF)</a></div>
               -->
             </div>
           </details>
@@ -469,7 +504,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
             </figure>
           </div>
               <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
-              <div class="project-links"><a href="assets/documents/my-project-report.pdf">Technical report (PDF)</a></div>
+              <div class="project-links"><a href="my-project-report.pdf">Technical report (PDF)</a></div>
               -->
             </div>
           </details>
@@ -508,7 +543,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
             </figure>
           </div>
               <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
-              <div class="project-links"><a href="assets/documents/my-project-report.pdf">Technical report (PDF)</a></div>
+              <div class="project-links"><a href="my-project-report.pdf">Technical report (PDF)</a></div>
               -->
             </div>
           </details>
@@ -534,7 +569,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
               <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image beside index.html first. -->
               <!-- Add more project photographs here. -->
               <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
-              <div class="project-links"><a href="assets/documents/my-project-report.pdf">Technical report (PDF)</a></div>
+              <div class="project-links"><a href="my-project-report.pdf">Technical report (PDF)</a></div>
               -->
             </div>
           </details>
@@ -573,7 +608,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
             </figure>
           </div>
               <!-- EDIT: Optional approved supporting PDF. Uncomment after uploading:
-              <div class="project-links"><a href="assets/documents/my-project-report.pdf">Technical report (PDF)</a></div>
+              <div class="project-links"><a href="my-project-report.pdf">Technical report (PDF)</a></div>
               -->
             </div>
           </details>
@@ -611,21 +646,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
         <p class="section-note">Additional coursework and technical experience</p>
       </div>
       <div class="archive-list">
-        <article class="archive-item">
-          <h3>Jominy end-quench testing</h3>
-          <p class="status">TME 320 · Completed team laboratory</p>
-          <p>Rockwell hardness measurements and analysis of hardness variation with distance from the quenched end.</p>
+        <!-- EDIT: TMATH 207. Leave the PDF outside the expandable section. -->
+        <article class="archive-item" id="differential-equations">
+          <h3>Differential equations · Population dynamics</h3>
+          <p class="status">TMATH 207 · Team project</p>
+          <p>Our team compared three models of a fictional zombie outbreak using coupled differential equations, equilibrium analysis and Python simulations.</p>
+          <div class="project-links"><a href="differential-equations.pdf">Read the team report (PDF, 21 pages)</a></div>
+          <details>
+            <summary>View simulation plot</summary>
+            <div class="detail-body">
+              <!-- EDIT: PERSONAL COMMENTARY. Add a paragraph here about your part in the modeling, code or interpretation. -->
+              <figure class="project-media">
+                <a href="model-detail.png"><img loading="lazy" src="model-detail.png" alt="The simulated zombie population peaks and then declines in Model II-B2"></a>
+                <figcaption>Figure 6, page 8. Plotting the smaller population separately reveals a peak that is hard to see when both groups share an axis.</figcaption>
+              </figure>
+            </div>
+          </details>
         </article>
         <!-- EDIT: Expand these entries once you have supporting material. -->
-        <article class="archive-item">
-          <h3>Differential equations project</h3>
-          <p class="status">Past coursework</p>
-        </article>
-        <article class="archive-item">
-          <h3>Steering cancellation switch</h3>
-          <p class="status">Independent fabrication</p>
-          <p>Replacement switch developed for a proprietary steering assembly.</p>
-        </article>
+
         <article class="archive-item">
           <h3>Introductory home networking</h3>
           <p class="status">Personal projects</p>
@@ -723,9 +762,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
       </div>
       <a class="text-link" href="https://github.com/gaugefweber">GitHub profile ↗</a>
       <!-- TEMPLATE: RESUME AND CONTACT LINKS
-           Upload a redacted resume to assets/documents/resume.pdf before adding
+           Upload a redacted resume to resume.pdf before adding
            this link. Copy only the anchor, excluding the comment markers.
-      <a class="text-link" href="assets/documents/resume.pdf">Résumé (PDF)</a>
+      <a class="text-link" href="resume.pdf">Résumé (PDF)</a>
            For a public professional email or LinkedIn, copy a similar anchor.
            Do not upload your unredacted resume or publish private contact details.
       END TEMPLATE -->
