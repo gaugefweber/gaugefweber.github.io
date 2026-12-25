@@ -2,7 +2,7 @@
 <html lang="en">
 <!--
   GAUGE WEBER | ENGINEERING PORTFOLIO
-  EDITING GUIDE (iteration 4.4, root-level photos and reports)
+  EDITING GUIDE (iteration 5, root-level photos and reports)
 
   This is a static HTML site (index.html, pci.html and assets). GitHub Pages publishes it as-is.
   No compiler, build tool, paid hosting, or JavaScript is needed.
@@ -149,6 +149,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
 @media(max-width:850px){.wrap{width:calc(100% - 48px)}.hero{grid-template-columns:1fr;gap:34px;padding:60px 0 45px}.profile{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.profile dl{grid-template-columns:repeat(3,1fr);gap:15px}.feature{grid-template-columns:1fr}.feature-info{border-left:0;border-top:1px solid var(--line);padding:28px}.feature-main{padding:28px}.about-layout{gap:32px}.grid{column-gap:25px}}
 @media(max-width:560px){.wrap{width:calc(100% - 36px)}header .wrap{flex-direction:column;align-items:flex-start;gap:13px;min-height:auto;padding:20px 0}nav{gap:19px;flex-wrap:wrap;font-size:13px}.hero{padding:45px 0 36px}h1{font-size:47px}.intro{font-size:16px}.profile dl{grid-template-columns:1fr 1fr}.section{padding:36px 0 45px}.section-head{align-items:flex-start;flex-direction:column;gap:8px}.grid,.about-layout,.experience{grid-template-columns:1fr;gap:0}.experience{gap:5px}.contact{display:block}.contact .text-link{margin-top:14px}.skills{margin-top:30px}.project .project-title{font-size:28px}.feature-main .project-title{font-size:38px}footer .wrap{flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* EDIT: Project commentary. Adjust the spacing or heading color here. */
+.case-notes{margin:0;display:grid;gap:17px}
+.case-notes section{min-width:0}
+.case-notes h4{margin:0 0 4px;color:var(--accent);font:650 12px/1.5 system-ui;letter-spacing:.08em;text-transform:uppercase}
+.case-notes p{font:400 15px/1.6 system-ui;margin:0;color:var(--muted)}
+.case-notes+.project-media,.case-notes+.photo-grid{margin-top:24px}
+.grid,.archive-list,.plans{align-items:start}
+.grid>article,.feature>div,.plans>article,.archive-list>article{min-width:0}
+.site-photo{margin:0 0 44px}
+.site-photo img{display:block;width:100%;height:clamp(220px,33vw,440px);object-fit:cover;object-position:center 49%}
+.site-photo figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+
+/* EDIT: Full-width summer project, outside the two-column grid. */
+.hydro{background:#163c49;color:#f7f6f2;padding:clamp(24px,4vw,58px);margin:44px 0 0}
+.hydro .kicker,.hydro .case-notes h4{color:#b3dfdc}
+.hydro .project-title{font-size:clamp(36px,5vw,68px);line-height:1.06;margin:16px 0 18px}
+.hydro .question{max-width:710px;font:400 clamp(17px,1.6vw,21px)/1.55 system-ui;color:#e0ebed}
+.hydro .case-notes{border-top:1px solid #547582;margin-top:32px;padding-top:24px;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.hydro .case-notes p{color:#f2f5f5}
+@media(max-width:960px){.hydro .case-notes{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.hydro .case-notes{grid-template-columns:1fr;gap:18px}.hydro .project-title{font-size:clamp(29px,8vw,37px)}}
 </style>
 </head>
 <body>
@@ -213,11 +235,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project overview</summary>
             <div class="detail-body">
-              <p><strong>Objective:</strong> Compare modeled performance of two regenerative cogeneration steam cycles for campus power and heating demand.</p>
-              <!-- EDIT: PERSONAL COMMENTARY. Edit the paragraph below to describe your contribution to the team report. -->
-              <p><strong>My contribution:</strong> I compiled the project material, created the plant schematic and MATLAB temperature–entropy diagram, and organized the Excel sheets and graphs. I used AI assistance with the code and spreadsheet work. The configuration was a team decision within the assigned constraints; the calculations and societal impacts section were completed by teammates.</p>
-              <p><strong>Design constraints:</strong> 16 MPa boiler pressure, 30°C condenser temperature, 85% pump and turbine isentropic efficiency, 50 kg/s boiler flow, and 10 kg/s process-heating flow at 689.5 kPa.</p>
-              <p><strong>Method:</strong> Use steady-state mass and energy balances, water/steam properties and component efficiency assumptions to calculate cycle performance at both temperatures. No reheat was used.</p>
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Supply electricity and process heat to a campus from a single steam cycle.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Compare two turbine inlet temperatures. My work included compiling the report, drawing the schematic, organizing Excel tables and plotting the MATLAB T–s diagram.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The team worked within the assigned pressure, flow and efficiency limits. Teammates handled the calculations and societal impacts. I used AI assistance for the code and spreadsheet work.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>Raising the inlet temperature from 500°C to 550°C increased modeled net power from 48.13 to 51.77 MW.</p>
+                </section>
+              </div>
               <figure class="project-media"><a href="ts-diagram.png"><img src="ts-diagram.png" loading="lazy" alt="Temperature–entropy diagram comparing the two modeled inlet temperatures"></a><figcaption>Temperature–entropy diagram for the two operating conditions.</figcaption></figure>
               <table class="result-table">
                 <caption>Team-calculated results; not measured plant performance.</caption>
@@ -271,8 +307,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project overview</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Add a paragraph about your own work on the test setup and observations. -->
-              <p>Our team built a functional wave generator and used PIVlab to analyze flow and inform design revisions. I also contributed to research on public and private ferry landings in Puget Sound.</p>
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Investigate small autonomous passenger ferries for Puget Sound and study hull behavior in waves.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>My work included hull testing, route planning, data collection and maintaining the micro-ferry.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The project combined laboratory wave testing with research on public and private ferry landings in Puget Sound.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>Our team built a working wave generator and used PIVlab to examine flow. I co-authored the 2025 R-SEAT report on ferry connections.</p>
+                </section>
+              </div>
+              
+              
               <!-- EDIT: Add your individual research role and approved photographs, diagrams or publication links here. -->
             </div>
           </details>
@@ -286,13 +341,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project overview</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Add a paragraph about a fit or layout decision and how you checked it. -->
-              <p>I packaged the gear train around the shaft constraints and documented the assembly using section views, a bill of materials and dimensional tolerancing. The 15:1 value is a design target; physical testing has not been documented.</p>
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Reduce the output speed of a 380-size DC motor.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Model the gear train and housing in SolidWorks and prepare the assembly drawings.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The gear train had to fit the specified shafts and meet a 15:1 reduction target within ±2%.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>The drawing package includes section views, dimensions, tolerances and a bill of materials. The ratio is a design target.</p>
+                </section>
+              </div>
+              
+              
               <!-- EDIT: Add your own CAD screenshots, section views and approved drawing PDF here. -->
             </div>
           </details>
         </article>
       </div>
+
+      <!-- EDIT: HYDRO. Replace the working title, question, dates and test plan as the design develops. -->
+      <article class="hydro" id="hydroelectric">
+        <p class="kicker">Planned independent project · Summer 2027</p>
+        <h3 class="project-title">Benchtop hydroelectric turbine</h3>
+        <p class="question">How much of the power available in flowing water can a small turbine deliver as electricity?</p>
+        <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Study energy conversion on a small, instrumented turbine.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Build a test rig and measure hydraulic head, flow rate and electrical output.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The proposed experiment connects fluid mechanics and rotating machinery with hydroelectric plant operation.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>Testing is planned for summer 2027. The goal is to compare electrical output with available hydraulic power.</p>
+                </section>
+              </div>
+        <!-- EDIT: Add a photograph and a link to the measurement report here when available. -->
+      </article>
     </section>
 
     <!-- EDIT: INDEPENDENT PROJECTS. Copy a complete article to add projects. -->
@@ -315,12 +416,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           </figure>
           <h3>Replacing a single component</h3>
           <p class="project-desc">I built a replacement cam for the cancellation switch in a proprietary steering assembly so the school district could keep the existing shaft. A replacement shaft would have cost about $1,200.</p>
-          <!-- EDIT: PERSONAL COMMENTARY. Add your own paragraphs below describing what failed, how you measured the original part, what you made and how you checked its operation. Distinguish the shaft price from net savings. -->
+          
           <!-- EDIT: DRAWINGS. Keep steering-cam.pdf beside index.html. If you update the title blocks, revise the note below. -->
           <div class="project-links">
             <a href="steering-cam.pdf" aria-describedby="cam-units">View Mark 2 engineering drawing (PDF, 2 sheets)</a>
           </div>
           <p id="cam-units" class="section-note" style="margin-top:8px">For reference only. The title blocks specify inches, while the file title lists the height in millimeters.</p>
+          <details>
+            <summary>Project overview</summary>
+            <div class="detail-body">
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Replace the cancellation cam while retaining the existing steering shaft.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Fabricate a replacement component and document its geometry in SolidWorks.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The school district faced a replacement shaft cost of about $1,200 because of the proprietary assembly.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>A replacement cam was built. The two-sheet Mark 2 drawing records the geometry and includes an isometric view.</p>
+                </section>
+              </div>
+            </div>
+          </details>
         </div>
       </article>
       <div class="grid">
@@ -337,10 +462,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
-                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
-                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
-                   Add only statements and results you can substantiate. -->
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Build a playable guitar from components sourced from different instruments.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Fit the neck and pickguard, modify the cavities, add shielding and wire the electronics.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The neck came from a Mexican Fender donor guitar and the body from a Chinese Squier.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>The completed sunburst guitar combines the donor neck, Squier body and custom electronics.</p>
+                </section>
+              </div>
+              
               
               <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image beside index.html first. -->
               <div class="photo-grid">
@@ -384,10 +525,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
-                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
-                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
-                   Add only statements and results you can substantiate. -->
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Provide portable audio with a choice of stationary or battery power.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Fit speakers, power components and controls inside a toolbox.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The black enclosure was the first version. The second used a green U.S. General toolbox and incorporated Milwaukee M18 battery power.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>Both versions were built. The second is still undergoing adjustments.</p>
+                </section>
+              </div>
+              
               <h4 class="iteration-label">Iteration 1 · Black enclosure</h4><div class="photo-grid">
             <figure class="project-media gallery-media">
               <a href="toolbox-v1-damping.webp" aria-label="View full-size photo: Enclosure lining."><img src="toolbox-v1-damping.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Enclosure lining."></a>
@@ -440,10 +597,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
-                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
-                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
-                   Add only statements and results you can substantiate. -->
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Use a modified iPod as a dedicated portable music player.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Disassemble the player, fit the replacement components and reassemble it.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The project uses a 5.5-generation iPod enclosure.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>The player was assembled. The gallery documents the internal layout and parts.</p>
+                </section>
+              </div>
+              
               
               <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image beside index.html first. -->
               <div class="photo-grid">
@@ -479,10 +652,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
-                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
-                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
-                   Add only statements and results you can substantiate. -->
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Adapt a Gibson Les Paul Studio for Fishman Fluence Modern active pickups.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Fit the pickup connectors, control hardware and wiring.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The replacement controls and wiring have to fit the existing guitar cavities.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>The retrofit is in progress. The photographs document the current wiring and hardware.</p>
+                </section>
+              </div>
+              
               
               <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image beside index.html first. -->
               <div class="photo-grid">
@@ -522,10 +711,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
-                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
-                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
-                   Add only statements and results you can substantiate. -->
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Build a desktop computer for personal use.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Select and assemble the components, install the processor cooler and configure the system.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The build involved fitting the motherboard, cooler and other components inside the selected case.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>The desktop was assembled and configured.</p>
+                </section>
+              </div>
+              
               
               <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image beside index.html first. -->
               <div class="photo-grid">
@@ -561,10 +766,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
-                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
-                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
-                   Add only statements and results you can substantiate. -->
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Return an older Intel MacBook to use as a Linux computer.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Upgrade the RAM and install Linux.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The laptop was nonfunctional when the project began.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>The MacBook ran Linux after the upgrade. It was subsequently damaged.</p>
+                </section>
+              </div>
+              
               
               <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image beside index.html first. -->
               <!-- Add more project photographs here. -->
@@ -587,11 +808,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Insert your own paragraphs below.
-                   Example: <p><strong>My approach:</strong> Explain your decisions here.</p>
-                   Optional: describe the original problem, component choices, difficulties, validation and next changes.
-                   Add only statements and results you can substantiate. -->
-              <p>These photographs are a general record of ongoing automotive work, rather than a single documented case study.</p><!-- EDIT: Add one vehicle-specific case study when you have a documented repair and outcome. -->
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Maintain and modify personal vehicles.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Engine work, suspension work and car audio installation across four vehicles.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The vehicles include a 1970 Camaro, 1998 C3500, 2001 Ram 1500 and Lexus LS400.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>The photos document individual jobs, including component removal and stereo wiring. Work continues as needed.</p>
+                </section>
+              </div>
+              
+              <!-- EDIT: Add one vehicle-specific case study when you have a documented repair and outcome. -->
               <!-- EDIT: GALLERY. Edit captions or copy another figure. Add the image beside index.html first. -->
               <div class="photo-grid">
             <figure class="project-media gallery-media">
@@ -626,7 +863,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <details>
             <summary>Project photographs &amp; details</summary>
             <div class="detail-body">
-              <p>Your commentary.</p>
+              <div class="case-notes">
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Who will use it and why?</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>What did you personally work on?</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>What limits or conditions shaped your choices?</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>What did you complete or measure?</p>
+                </section>
+              </div>
               <div class="photo-grid">
                 <figure class="project-media gallery-media">
                   <a href="second-photo.webp"><img src="second-photo.webp" alt="Describe the photo" loading="lazy"></a>
@@ -653,9 +907,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <p>Our team compared three models of a fictional zombie outbreak using coupled differential equations, equilibrium analysis and Python simulations.</p>
           <div class="project-links"><a href="differential-equations.pdf">Read the team report (PDF, 21 pages)</a></div>
           <details>
-            <summary>View simulation plot</summary>
+            <summary>Project overview &amp; simulation plot</summary>
             <div class="detail-body">
-              <!-- EDIT: PERSONAL COMMENTARY. Add a paragraph here about your part in the modeling, code or interpretation. -->
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Explore how assumptions change the behavior of a coupled system.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Compare three population models using equilibrium analysis and numerical simulations in Python.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The team used a fictional zombie outbreak to examine conversion, decay and incubation.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>A separate plot of the smaller population revealed a peak that was difficult to see on the combined graph.</p>
+                </section>
+              </div>
+              
               <figure class="project-media">
                 <a href="model-detail.png"><img loading="lazy" src="model-detail.png" alt="The simulated zombie population peaks and then declines in Model II-B2"></a>
                 <figcaption>Figure 6, page 8. Plotting the smaller population separately reveals a peak that is hard to see when both groups share an axis.</figcaption>
@@ -669,6 +942,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <h3>Introductory home networking</h3>
           <p class="status">Personal projects</p>
           <p>Pi-hole DNS filtering and Minecraft server setup.</p>
+          <details>
+            <summary>Project overview</summary>
+            <div class="detail-body">
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Filter DNS requests on a home network and host a game server.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Set up Pi-hole and a Minecraft server.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>These were introductory experiments with home networking and server administration.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>Both services were set up on a personal network.</p>
+                </section>
+              </div>
+            </div>
+          </details>
         </article>
       </div>
     </section>
@@ -684,27 +981,119 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
           <p class="kicker">Winter quarter · Proposed</p>
           <h3>Modular DC laboratory power supply</h3>
           <p>Design an external low-voltage control and instrumentation module around an intact computer PSU; evaluate voltage stability and temperature rise.</p>
+          <details>
+            <summary>Project overview</summary>
+            <div class="detail-body">
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Provide adjustable DC power for bench projects.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Design an external control and metering module for an intact computer power supply.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The proposed build reuses an existing power supply.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>Planned. Voltage stability and temperature rise are the proposed checks.</p>
+                </section>
+              </div>
+            </div>
+          </details>
         </article>
         <article class="plan">
           <p class="kicker">Spring · Tentative</p>
           <h3>Modular Floyd Rose Strat pickguard</h3>
           <p>Explore removable electronics assemblies, connector integration and wire routing for serviceability.</p>
+          <details>
+            <summary>Project overview</summary>
+            <div class="detail-body">
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Make guitar electronics easier to remove for service or swaps.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Develop a removable pickguard harness and plan connector placement.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The harness needs to fit the existing Floyd Rose Strat body and allow tidy wire routing.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>Planned. The intended check is a pickguard swap without resoldering.</p>
+                </section>
+              </div>
+            </div>
+          </details>
         </article>
         <article class="plan">
           <p class="kicker">Spring · Tentative</p>
           <h3>LS400 front bumper bracket</h3>
           <p>Measure existing mounting geometry and develop a CAD-based replacement with fitment validation.</p>
+          <details>
+            <summary>Project overview</summary>
+            <div class="detail-body">
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Support the LS400 front bumper at its existing mounting points.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Measure the interface, model a bracket and prototype the part.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>The bracket must match the vehicle’s mounting geometry.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>Planned. Fit and alignment will be checked on the vehicle.</p>
+                </section>
+              </div>
+            </div>
+          </details>
         </article>
         <article class="plan">
           <p class="kicker">Summer · Tentative</p>
           <h3>Mechanical wristwatch assembly</h3>
           <p>Assemble compatible mechanical watch components and evaluate fit and daily time deviation.</p>
+          <details>
+            <summary>Project overview</summary>
+            <div class="detail-body">
+              <div class="case-notes">
+                <!-- EDIT: PERSONAL COMMENTARY. Replace the paragraphs below with your own words. Keep the four headings. -->
+                <section>
+                  <h4>Intended use</h4>
+                  <p>Assemble a working mechanical wristwatch.</p>
+                </section>
+                <section>
+                  <h4>Scope</h4>
+                  <p>Select compatible components and assemble the watch.</p>
+                </section>
+                <section>
+                  <h4>Context</h4>
+                  <p>Component fit and movement compatibility will guide the parts selection.</p>
+                </section>
+                <section>
+                  <h4>Results</h4>
+                  <p>Planned. The proposed checks are component fit and daily time deviation.</p>
+                </section>
+              </div>
+            </div>
+          </details>
         </article>
-        <article class="plan">
-          <p class="kicker">Summer or fall · Exploratory</p>
-          <h3>Benchtop hydroelectric turbine</h3>
-          <p>Investigate hydraulic head, flow rate and electrical output in a small-scale water-power experiment.</p>
-        </article>
+
       </div>
     </section>
 

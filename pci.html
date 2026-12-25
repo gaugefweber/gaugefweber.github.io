@@ -1,31 +1,13 @@
 <!doctype html>
 <html lang="en">
 <!--
-  GAUGE WEBER | ENGINEERING PORTFOLIO
-  EDITING GUIDE (iteration 3)
-
-  This is a static HTML site (index.html, pci.html and assets). GitHub Pages publishes it as-is.
-  No compiler, build tool, paid hosting, or JavaScript is needed.
-
-  QUICK START:
-  1. Search this file for EDIT: to find sections you can customize.
-  2. Search for TEMPLATE: to find reusable examples. Copy only the example HTML
-     tags, excluding the comment markers and instructional prose.
-  3. Keep the assets folder beside index.html. Upload approved images and PDFs before adding their links.
-     Recommended folders relative to the repository root:
-       index.html
-       pci.html
-       assets/images/
-       assets/documents/
-  4. Use relative paths, exact file names and matching capitalization.
-     Example: assets/images/gearbox-assembly.webp
-  5. Preview locally by opening index.html in a browser, then commit
-     the changed file and assets to the main branch.
-
-  PRIVACY: All published files and even HTML comments are public.
-  Do not put addresses, credentials, private work files or confidential
-  project information here. noindex requests exclusion from search
-  engines, not access control.
+  GAUGE WEBER | PCI EXPERIENCE | ITERATION 5
+  Search PCI COMMENTARY for the four sections of your summer overview.
+  Replace the public paragraphs in <p> tags with your own account.
+  Search NEW PCI JOB for a reusable project entry. Copy only the article tags
+  and their contents. Paste each entry at the INSERT PCI JOBS marker.
+  Keep client names, site details, costs and documents private unless approved.
+  HTML comments are visible in the page source.
 -->
 <head>
 <meta charset="utf-8">
@@ -146,6 +128,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
 @media(max-width:850px){.wrap{width:calc(100% - 48px)}.hero{grid-template-columns:1fr;gap:34px;padding:60px 0 45px}.profile{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.profile dl{grid-template-columns:repeat(3,1fr);gap:15px}.feature{grid-template-columns:1fr}.feature-info{border-left:0;border-top:1px solid var(--line);padding:28px}.feature-main{padding:28px}.about-layout{gap:32px}.grid{column-gap:25px}}
 @media(max-width:560px){.wrap{width:calc(100% - 36px)}header .wrap{flex-direction:column;align-items:flex-start;gap:13px;min-height:auto;padding:20px 0}nav{gap:19px;flex-wrap:wrap;font-size:13px}.hero{padding:45px 0 36px}h1{font-size:47px}.intro{font-size:16px}.profile dl{grid-template-columns:1fr 1fr}.section{padding:36px 0 45px}.section-head{align-items:flex-start;flex-direction:column;gap:8px}.grid,.about-layout,.experience{grid-template-columns:1fr;gap:0}.experience{gap:5px}.contact{display:block}.contact .text-link{margin-top:14px}.skills{margin-top:30px}.project .project-title{font-size:28px}.feature-main .project-title{font-size:38px}footer .wrap{flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* EDIT: Project commentary. Adjust the spacing or heading color here. */
+.case-notes{margin:0;display:grid;gap:17px}
+.case-notes section{min-width:0}
+.case-notes h4{margin:0 0 4px;color:var(--accent);font:650 12px/1.5 system-ui;letter-spacing:.08em;text-transform:uppercase}
+.case-notes p{font:400 15px/1.6 system-ui;margin:0;color:var(--muted)}
+.case-notes+.project-media,.case-notes+.photo-grid{margin-top:24px}
+.grid,.archive-list,.plans{align-items:start}
+.grid>article,.feature>div,.plans>article,.archive-list>article{min-width:0}
+.site-photo{margin:0 0 44px}
+.site-photo img{display:block;width:100%;height:clamp(220px,33vw,440px);object-fit:cover;object-position:center 49%}
+.site-photo figcaption{color:var(--muted);font-size:13px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -163,21 +157,80 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
         <dl><div><dt>Role</dt><dd>Project engineering intern</dd></div><div><dt>Region</dt><dd>South Puget Sound, WA</dd></div></dl>
       </aside>
     </section>
+    <!-- EDIT: PCI site photo. The link opens the complete frame. -->
+    <figure class="site-photo">
+      <a href="pci-earthwork.webp"><img src="pci-earthwork.webp" width="1800" height="1350" alt="Excavators on an open earthwork site bordered by trees under a cloudy sky"></a>
+      <figcaption>Site earthwork · Summer 2026</figcaption>
+    </figure>
     <section class="section" aria-labelledby="pci-work">
       <div class="section-head"><h2 id="pci-work">Industry experience</h2></div>
-      <div class="experience"><div><p class="date">Summer 2026</p></div><div><h3>Project engineering support</h3><p>Estimating, document coordination and field support.</p></div></div>
-      <!-- EDIT: Add approved professional project articles here. Keep client and employer information confidential.
-      TEMPLATE:
-      <article class="project" id="approved-project">
-        <p class="kicker">Year · Project type</p>
-        <h3 class="project-title">Approved project title</h3>
-        <p class="project-desc">Description of your actual role and contributions.</p>
-        <figure class="project-media">
-          <a href="assets/images/approved-site-photo.webp"><img src="assets/images/approved-site-photo.webp" alt="Approved photograph" loading="lazy"></a>
-          <figcaption>Approved photograph caption.</figcaption>
-        </figure>
+      <div class="experience">
+        <div><p class="date">Summer 2026</p></div>
+        <div>
+          <h3>Project engineering support</h3>
+          <div class="case-notes" style="margin-top:20px">
+            <section>
+              <h4>Intended use</h4>
+              <!-- PCI COMMENTARY 1. What was the infrastructure intended to do, and who relied on it? -->
+              <p>Support the planning and construction of civil infrastructure in the Puget Sound region.</p>
+            </section>
+            <section>
+              <h4>Scope</h4>
+              <!-- PCI COMMENTARY 2. Describe a takeoff, estimate, submittal or request for information you personally worked on. Identify the tools you used and who reviewed your work. -->
+              <p>My assignments included estimating, submittals, requests for information and field coordination.</p>
+            </section>
+            <section>
+              <h4>Context</h4>
+              <!-- PCI COMMENTARY 3. What did you observe on a site visit that clarified a drawing or changed your understanding of an installation? -->
+              <p>The internship combined office work with visits to water treatment, lift station and substation sites.</p>
+            </section>
+            <section>
+              <h4>Results</h4>
+              <!-- PCI COMMENTARY 4. Replace the paragraph with an example of what you delivered, who used it and what changed. Separate your contribution from the team's outcome. -->
+              <p>I gained experience following project information from estimating through field coordination.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSERT PCI JOBS HERE. Paste your completed articles below this line. -->
+
+      <!-- TEMPLATE: NEW PCI JOB. Copy from <article through the closing article tag.
+      <article class="project" id="unique-job-name">
+        <p class="kicker">Summer 2026 · Project type</p>
+        <h3 class="project-title">Approved project name or general facility type</h3>
+        <p class="project-desc">One sentence about your contribution.</p>
+        <details>
+          <summary>Project overview</summary>
+          <div class="detail-body">
+            <div class="case-notes">
+              <section>
+                <h4>Intended use</h4>
+                <p>What was this facility or improvement intended to accomplish?</p>
+              </section>
+              <section>
+                <h4>Scope</h4>
+                <p>What did you personally estimate, prepare, review or coordinate?</p>
+              </section>
+              <section>
+                <h4>Context</h4>
+                <p>What field condition, drawing detail or scheduling constraint mattered?</p>
+              </section>
+              <section>
+                <h4>Results</h4>
+                <p>What did you deliver or learn? How was your work used or verified?</p>
+              </section>
+            </div>
+          </div>
+        </details>
       </article>
       END TEMPLATE -->
+      <!-- OPTIONAL PHOTO. Paste this figure inside the relevant article after uploading the approved file.
+        <figure class="project-media">
+          <a href="approved-site-photo.webp"><img src="approved-site-photo.webp" alt="Describe the site activity" loading="lazy"></a>
+          <figcaption>Explain what is shown and how it relates to your work.</figcaption>
+        </figure>
+      -->
     </section>
     <section class="section"><a class="text-link" href="index.html#work">← Back to selected work</a></section>
   </main>
